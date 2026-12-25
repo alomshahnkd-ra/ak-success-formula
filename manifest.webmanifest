@@ -1,0 +1,12 @@
+
+{
+  "name": "AK Success Formula",
+  "short_name": "AK Success",
+  "description": "Discover your career direction with AK Success Formula.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#1e3a8a"
+}
