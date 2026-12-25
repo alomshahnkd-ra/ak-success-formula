@@ -31,4 +31,14 @@ function show(id){["intro","quiz","results"].forEach(x=>el(x).classList.toggle("
 function draw(){el("step").textContent=`Question ${n+1} of 12 · ${Math.round((n+1)/12*100)}%`;el("fill").style.width=((n+1)/12*100)+"%";el("question").textContent=qs[n][0];el("options").innerHTML="";qs[n].slice(1).forEach(([t,v])=>{let l=document.createElement("label");l.className="opt";let r=document.createElement("input");r.type="radio";r.name="choice";r.checked=ans[n]===v;r.onchange=()=>{ans[n]=v;el("next").disabled=false};let s=document.createElement("span");s.textContent=t;l.append(r,s);el("options").append(l)});el("back").disabled=n===0;el("next").disabled=!ans[n];el("next").textContent=n===11?"See my results":"Next"}
 function finish(){let sc={technology:0,people:0,creative:0,business:0,science:0};ans.forEach(x=>sc[x]++);let top=Object.entries(sc).sort((a,b)=>b[1]-a[1]).slice(0,3);el("greeting").textContent=(el("username").value.trim()?el("username").value.trim()+", your":"Your")+" top career directions";el("careerlist").innerHTML="";top.forEach(([k,v],i)=>{let c=careers[k][0],d=document.createElement("article");d.className="career";d.innerHTML=`<div class="rank">${["TOP MATCH","SECOND MATCH","THIRD MATCH"][i]} · ${v} OF 12 ANSWERS</div><h3>${c[0]}</h3><p>${c[1]}</p><b class="small">SKILLS TO EXPLORE</b><div>${c[2].map(x=>`<span class="tag">${x}</span>`).join("")}</div><p><b>Possible study path:</b> ${c[3]}.</p>`;el("careerlist").append(d)});show("results");window.scrollTo(0,0);try{localStorage.setItem("ak_career_result",JSON.stringify({name:el("username").value,answers:ans,scores:sc}))}catch(e){}}
 el("start").onclick=()=>{show("quiz");n=0;draw()};el("back").onclick=()=>{if(n){n--;draw()}};el("next").onclick=()=>{if(!ans[n])return;if(n<11){n++;draw()}else finish()};el("restart").onclick=()=>{ans=Array(12).fill(null);n=0;show("intro");window.scrollTo(0,0)};el("print").onclick=()=>window.print();if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-</script></body></html>
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .catch(error => console.error("Service worker failed:", error));
+  });
+}
+</script>
+</body>
+</html>
